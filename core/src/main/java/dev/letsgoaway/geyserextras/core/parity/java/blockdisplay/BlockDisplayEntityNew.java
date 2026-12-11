@@ -78,7 +78,7 @@ public class BlockDisplayEntityNew extends BlockDisplayBaseEntity implements Tic
                 .type(EntityType.BLOCK_DISPLAY)
                 .bedrockDefinition(BedrockEntityDefinition.getVanilla(Identifier.of("minecraft:fox")))
                 .addTranslator(MetadataTypes.BLOCK_STATE, BlockDisplayEntityNew::setBlock)
-                .build(false);
+                .build();
     }
 
     @Override

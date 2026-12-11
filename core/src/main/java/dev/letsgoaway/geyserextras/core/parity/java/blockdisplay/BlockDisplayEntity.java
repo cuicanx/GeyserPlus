@@ -81,7 +81,7 @@ public class BlockDisplayEntity extends BlockDisplayBaseEntity implements Tickab
                 .type(EntityType.BLOCK_DISPLAY)
                 .bedrockDefinition(BedrockEntityDefinition.getVanilla(Identifier.of("minecraft:fox")))
                 .addTranslator(MetadataTypes.BLOCK_STATE, BlockDisplayEntity::setBlock)
-                .build(false);
+                .build();
     }
 
     @Override
