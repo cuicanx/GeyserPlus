@@ -27,13 +27,13 @@ jobs:
       - name: Collect jars
         run: |
           mkdir -p dist
-          find . -path '*/build/libs/*.jar' -name '*.jar' ! -name '*unshaded*' -exec cp {} dist/ \;
+          cp spigot/build/libs/GeyserPlus-Spigot.jar dist/
           ls -la dist/
           (cd dist && sha256sum *.jar > SHA256SUMS && cat SHA256SUMS)
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: GeyserPlus-KibiCraft
+          name: GeyserPlus-KibiCraft-Spigot
           path: dist/
           retention-days: 30
