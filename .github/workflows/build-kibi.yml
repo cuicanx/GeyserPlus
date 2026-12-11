@@ -1,0 +1,39 @@
+name: Build KibiCraft GeyserPlus
+
+on:
+  push:
+    branches: [ master, main, kibi-* ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Build all modules
+        run: ./gradlew build --no-daemon --stacktrace
+
+      - name: Collect jars
+        run: |
+          mkdir -p dist
+          find . -path '*/build/libs/*.jar' -name '*.jar' ! -name '*unshaded*' -exec cp {} dist/ \;
+          ls -la dist/
+          (cd dist && sha256sum *.jar > SHA256SUMS && cat SHA256SUMS)
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: GeyserPlus-KibiCraft
+          path: dist/
+          retention-days: 30

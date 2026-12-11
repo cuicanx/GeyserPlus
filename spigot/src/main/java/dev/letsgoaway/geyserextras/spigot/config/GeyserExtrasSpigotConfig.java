@@ -29,12 +29,12 @@ public final class GeyserExtrasSpigotConfig {
     private boolean enableKnockbackAttackSprintWorkaround = false;
     */
 
-    /*
- @Comment("""
-         Plays the Java Edition crop break and place sound for Bedrock Edition Players.
-         """)
- private boolean enableCropSoundWorkaround = true;
-*/
+    @Comment("""
+            Plays the Java Edition crop break and place sound for Bedrock Edition Players.
+            Ported from v1.x. Requires GeyserExtrasPack's crop sounds (dig.crop).
+            """)
+    private boolean enableCropSoundWorkaround = true;
+
     @Comment("The version of the config. DO NOT CHANGE!")
     private int version = SpigotConfigLoader.LATEST_VERSION;
 }
